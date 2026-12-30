@@ -6,6 +6,7 @@
         :nsfw="false" 
         :release="metadata.release" 
         :lyric_status="metadata.lyric_status"
+        :show-folder-button="!metadata.remote"
         style="border-radius: 8px; overflow: hidden;"
       />
 

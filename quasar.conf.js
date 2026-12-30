@@ -88,7 +88,10 @@ module.exports = function (ctx) {
       },
       modern: true,
       sourceMap: process.env.NODE_ENV != 'production',
-      devtool: 'source-map'
+      devtool: 'source-map',
+      // 本机没有 node-sass 4.x 的 Node 22 预编译包，改用纯 JS 的 dart-sass 作为实现
+      scssLoaderOptions: { implementation: require('sass'), sassOptions: { outputStyle: 'expanded' } },
+      sassLoaderOptions: { implementation: require('sass'), sassOptions: { indentedSyntax: true, outputStyle: 'expanded' } }
     },
 
     // Full list of options: https://quasar.dev/quasar-cli/quasar-conf-js#Property%3A-devServer
